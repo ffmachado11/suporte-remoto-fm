@@ -48,7 +48,7 @@ jobs:
           Copy-Item branding/fm/icon.png flutter/assets/icon.png
           Copy-Item branding/fm/app_icon.ico flutter/windows/runner/resources/app_icon.ico
           $rc = Get-Content flutter/windows/runner/Runner.rc -Raw
-          $rc = $rc.Replace('Suporte Remoto FM', 'Quick Support FM').Replace('SuporteRemotoFM', 'QuickSupportFM')
+          $rc = $rc.Replace('SuporteRemotoFM', 'QuickSupportFM')
           Set-Content flutter/windows/runner/Runner.rc $rc -Encoding UTF8
 
       - name: Restore generated Flutter bridge
@@ -145,23 +145,23 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Portable packer build failed with exit code $LASTEXITCODE" }
 
           $packer = Get-Item .\target\release\rustdesk-portable-packer.exe
-          Copy-Item $packer.FullName .\Quick-Support-FM-Logo-${{ matrix.artwork }}-install.exe
+          Copy-Item $packer.FullName .\Suporte-Remoto-FM-install.exe
 
       - name: Verify generated executable
         shell: powershell
         run: |
-          $file = Get-Item .\Quick-Support-FM-Logo-${{ matrix.artwork }}-install.exe
+          $file = Get-Item .\Suporte-Remoto-FM-install.exe
           if ($file.Length -lt 10MB) { throw "Generated installer is unexpectedly small" }
           $hash = Get-FileHash $file.FullName -Algorithm SHA256
           "$($hash.Hash)  $($file.Name)" | Set-Content .\SHA256SUMS-${{ matrix.artwork }}.txt
-          Get-Item .\Quick-Support-FM-Logo-${{ matrix.artwork }}-install.exe | Select-Object Name,Length
+          Get-Item .\Suporte-Remoto-FM-install.exe | Select-Object Name,Length
 
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
           name: Quick-Support-FM-Logo-${{ matrix.artwork }}-Windows-x64
           path: |
-            Quick-Support-FM-Logo-${{ matrix.artwork }}-install.exe
+            Suporte-Remoto-FM-install.exe
             SHA256SUMS-${{ matrix.artwork }}.txt
           if-no-files-found: error
 
@@ -188,4 +188,4 @@ jobs:
           for manifest in SHA256SUMS-*.txt; do
             tr -d '\r' < "$manifest" | sha256sum -c -
           done
-          gh release create "$RELEASE_TAG" ./*.exe ./SHA256SUMS-*.txt --title "Quick Support FM — logo contínua e acesso permanente" --notes "Logo FM Tecnologia suave (10%), aprovada. Campos ID e senha sem preenchimento sobre a marca. Execute o instalador e conclua a instalação com permissão de administrador para habilitar o serviço automático do Windows. As variantes substituem uma à outra na mesma pasta QuickSupportFM; instale uma por vez para comparar. Senha configurada privadamente. Base RustDesk, AGPL-3.0; código-fonte disponível nesta tag. Compilação verificada; teste visual e após reinício no Windows ainda necessário."
+          gh release create "$RELEASE_TAG" ./*.exe ./SHA256SUMS-*.txt --title "Suporte Remoto FM — nome em português" --notes "Logo FM Tecnologia suave (10%), aprovada. Campos ID e senha sem preenchimento sobre a marca. Execute o instalador e conclua a instalação com permissão de administrador para habilitar o serviço automático do Windows. As variantes substituem uma à outra na mesma pasta QuickSupportFM; instale uma por vez para comparar. Senha configurada privadamente. Base RustDesk, AGPL-3.0; código-fonte disponível nesta tag. Compilação verificada; teste visual e após reinício no Windows ainda necessário."
