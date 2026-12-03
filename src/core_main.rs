@@ -87,7 +87,6 @@ pub fn core_main() -> Option<CoreMainAction> {
         {
             let mut builtin = hbb_common::config::BUILTIN_SETTINGS.write().unwrap();
             for k in [
-                "allow-only-conn-window-open",
                 "hide-security-settings",
                 "hide-network-settings",
                 "hide-server-settings",
@@ -112,10 +111,13 @@ pub fn core_main() -> Option<CoreMainAction> {
             ow.insert("verification-method".to_owned(), "use-permanent-password".to_owned());
             ow.insert("approve-mode".to_owned(), "password".to_owned());
             ow.insert("stop-service".to_owned(), "N".to_owned());
+            // FM: sobrescreve "Y" salvo por builds antigos (erro "The main window is not open").
+            ow.insert("allow-only-conn-window-open".to_owned(), "N".to_owned());
         }
         // Trava a UI no essencial (so a janela de conexao, sem configuracoes).
         for (k, v) in [
-            ("allow-only-conn-window-open", "Y"),
+            // FM: aceita conexao com a janela fechada (servico rodando).
+            ("allow-only-conn-window-open", "N"),
             ("hide-general-settings", "Y"),
             ("hide-security-settings", "Y"),
             ("hide-network-settings", "Y"),

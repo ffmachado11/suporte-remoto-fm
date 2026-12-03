@@ -3063,7 +3063,7 @@ int versionCmp(String v1, String v2) {
 String getWindowName({WindowType? overrideType}) {
   // FM Tecnologia: variante QuickSupport exibe nome em portugues.
   final appName = bind.mainGetAppNameSync();
-  final name = appName == 'QuickSupportFM' ? 'Suporte Remoto FM' : appName;
+  final name = appName == 'QuickSupportFM' ? 'Suporte FM' : appName;
   switch (overrideType ?? kWindowType) {
     case WindowType.Main:
       return name;

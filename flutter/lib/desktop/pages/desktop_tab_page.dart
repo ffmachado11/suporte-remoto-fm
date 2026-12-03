@@ -96,6 +96,8 @@ class _DesktopTabPageState extends State<DesktopTabPage> {
             backgroundColor: Theme.of(context).colorScheme.background,
             body: DesktopTab(
               controller: tabController,
+              // FM Tecnologia: exibe "Suporte FM" na barra de titulo do QuickSupport.
+              showTitle: bind.isIncomingOnly(),
               tail: Offstage(
                 offstage: bind.isIncomingOnly() || bind.isDisableSettings(),
                 child: ActionIcon(

@@ -650,10 +650,16 @@ class _DesktopTabState extends State<DesktopTab>
                         ),
                         Offstage(
                             offstage: !showTitle,
-                            child: const Text(
-                              "RustDesk",
-                              style: TextStyle(fontSize: 13),
-                            ).marginOnly(left: 2))
+                            // FM Tecnologia: titulo com cor do tema atual
+                            // (legivel tanto no tema claro quanto no escuro).
+                            child: Text(
+                              bind.isIncomingOnly() ? "Suporte FM" : getWindowName(),
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: Theme.of(context).textTheme.titleLarge?.color,
+                              ),
+                            ).marginOnly(left: 6))
                       ]).marginOnly(
                         left: 5,
                         right: 10,
